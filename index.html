@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XBOX AND PC RACING TEAM</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Orbitron',sans-serif;background:#050505;color:#fff;}
+
+header{
+background:linear-gradient(90deg,#00ff99,#000);
+padding:20px;
+text-align:center;
+font-size:2rem;
+font-weight:900;
+text-shadow:0 0 15px #00ff99;
+}
+
+nav{
+display:flex;
+justify-content:center;
+gap:20px;
+padding:15px;
+background:#0a0a0a;
+}
+
+nav button{
+border:2px solid #00ff99;
+background:none;
+color:#00ff99;
+padding:10px 20px;
+cursor:pointer;
+transition:.3s;
+}
+
+nav button:hover{
+background:#00ff99;
+color:black;
+box-shadow:0 0 15px #00ff99;
+}
+
+section{display:none;padding:40px;}
+.active{display:block;}
+
+.hero{
+height:80vh;
+background:url(https://cdn.wallpapersafari.com/67/84/Tlgyri.jpg) center/cover;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+.game-banner{
+height:250px;
+border-radius:10px;
+display:flex;
+align-items:flex-end;
+padding:20px;
+font-size:2rem;
+margin-bottom:20px;
+}
+
+.forza{
+background:url(https://cdn2.steamgriddb.com/hero_thumb/c2bc4e61a746e5a76548e4020c4d7f63.jpg) center/cover;
+}
+
+.toca{
+background:url(https://es.gamewallpapers.com/download.php?img=wallpaper_toca_race_driver_2_01_1600.jpg) center/cover;
+}
+
+.card{
+background:rgba(0,0,0,0.7);
+border:1px solid #00ff99;
+padding:20px;
+margin-top:20px;
+border-radius:10px;
+}
+
+table{
+width:100%;
+margin-top:10px;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid #00ff99;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#00ff99;
+color:black;
+}
+
+input{
+padding:8px;
+margin:5px;
+background:#111;
+border:1px solid #00ff99;
+color:white;
+}
+
+button{
+padding:8px 15px;
+margin-top:5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>XBOX AND PC RACING TEAM</header>
+
+<nav>
+<button onclick="showSection('home')">Inicio</button>
+<button onclick="showSection('forza')">Forza Motorsport</button>
+<button onclick="showSection('toca')">TOCA Race Driver 2</button>
+</nav>
+
+<section id="home" class="active">
+<div class="hero">
+<h1>XBOX</h1>
+<p>Solo los mejores pilotos sobreviven</p>
+</div>
+</section>
+
+<!-- ================= FORZA ================= -->
+<section id="forza">
+<div class="game-banner forza">Forza Motorsport</div>
+
+<div class="card">
+<h2>Tabla de Posiciones</h2>
+<table>
+<tr><th>Jugador</th><th>Puntos</th></tr>
+<tr><td>ROUCH</td><td>150</td></tr>
+<tr><td>Player2</td><td>120</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>Estadísticas</h2>
+<p>PEDRO Victorias: 10 | Derrotas: 3 | Mejor vuelta: 1:32.400</p>
+<p>GEPPETO Victorias: 10 | Derrotas: 3 | Mejor vuelta: 1:32.400</p>
+</div>
+
+<div class="card">
+<h2>Reglas</h2>
+<ul>
+<li>No choques intencionales</li>
+<li>Respeto en pista</li>
+<li>Sin trampas</li>
+</ul>
+</div>
+
+<!-- CALENDARIO FORZA -->
+<div class="card">
+<h2>📅 Calendario Forza</h2>
+
+<input id="circuitoForza" placeholder="Circuito">
+<input id="vueltasForza" type="number" placeholder="Vueltas">
+<input id="autoForza" placeholder="Auto">
+<input id="claseForza" placeholder="Clase">
+<input id="fechaForza" type="date">
+
+<button onclick="addForza()">Agregar</button>
+
+<table>
+<tr>
+<th>Circuito</th><th>Vueltas</th><th>Auto</th><th>Clase</th><th>Fecha</th><th>❌</th>
+</tr>
+<tbody id="tablaForza"></tbody>
+</table>
+</div>
+</section>
+
+<!-- ================= TOCA ================= -->
+<section id="toca">
+<div class="game-banner toca">TOCA Race Driver 2</div>
+
+<div class="card">
+<h2>Tabla de Posiciones</h2>
+<table>
+<tr><th>Jugador</th><th>Puntos</th></tr>
+<tr><td>DriverX</td><td>90</td></tr>
+<tr><td>DriverY</td><td>70</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>Estadísticas</h2>
+<p>Victorias: 6 | Derrotas: 5 | Mejor vuelta: 1:40.200</p>
+</div>
+
+<div class="card">
+<h2>Reglas</h2>
+<ul>
+<li>Modo simulación obligatorio</li>
+<li>Sin ayudas</li>
+<li>Juego limpio</li>
+</ul>
+</div>
+
+<!-- CALENDARIO TOCA -->
+<div class="card">
+<h2>📅 Calendario TOCA 2</h2>
+
+<input id="circuitoToca" placeholder="Circuito">
+<input id="vueltasToca" type="number" placeholder="Vueltas">
+<input id="autoToca" placeholder="Auto">
+<input id="claseToca" placeholder="Clase">
+<input id="fechaToca" type="date">
+
+<button onclick="addToca()">Agregar</button>
+
+<table>
+<tr>
+<th>Circuito</th><th>Vueltas</th><th>Auto</th><th>Clase</th><th>Fecha</th><th>❌</th>
+</tr>
+<tbody id="tablaToca"></tbody>
+</table>
+</div>
+</section>
+
+<script>
+function showSection(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+let forza = [];
+let toca = [];
+
+// FORZA
+function addForza(){
+  let data = {
+    circuito: circuitoForza.value,
+    vueltas: vueltasForza.value,
+    auto: autoForza.value,
+    clase: claseForza.value,
+    fecha: fechaForza.value
+  };
+
+  if(!data.circuito || !data.vueltas || !data.auto || !data.clase || !data.fecha){
+    alert("Completa todo en Forza");
+    return;
+  }
+
+  forza.push(data);
+  renderForza();
+}
+
+function renderForza(){
+  tablaForza.innerHTML="";
+  forza.forEach((c,i)=>{
+    tablaForza.innerHTML+=`
+    <tr>
+      <td>${c.circuito}</td>
+      <td>${c.vueltas}</td>
+      <td>${c.auto}</td>
+      <td>${c.clase}</td>
+      <td>${c.fecha}</td>
+      <td><button onclick="forza.splice(${i},1);renderForza()">❌</button></td>
+    </tr>`;
+  });
+}
+
+// TOCA
+function addToca(){
+  let data = {
+    circuito: circuitoToca.value,
+    vueltas: vueltasToca.value,
+    auto: autoToca.value,
+    clase: claseToca.value,
+    fecha: fechaToca.value
+  };
+
+  if(!data.circuito || !data.vueltas || !data.auto || !data.clase || !data.fecha){
+    alert("Completa todo en TOCA");
+    return;
+  }
+
+  toca.push(data);
+  renderToca();
+}
+
+function renderToca(){
+  tablaToca.innerHTML="";
+  toca.forEach((c,i)=>{
+    tablaToca.innerHTML+=`
+    <tr>
+      <td>${c.circuito}</td>
+      <td>${c.vueltas}</td>
+      <td>${c.auto}</td>
+      <td>${c.clase}</td>
+      <td>${c.fecha}</td>
+      <td><button onclick="toca.splice(${i},1);renderToca()">❌</button></td>
+    </tr>`;
+  });
+}
+</script>
+
+</body>
+</html>
